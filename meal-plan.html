@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Меню 1350 ккал</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; background: #F7F6F3; }
+button { font-family: inherit; }
+::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+const CALORIES_TARGET = 1300;
+
+const weekMenu = [
+  {
+    day: "Понеділок",
+    meals: [
+      {
+        type: "Сніданок", name: "Омлет зі шпинатом і сиром + тост", kcal: 495, time: "12 хв",
+        ingredients: [
+          { name: "Яйця", amount: "3 шт", kcal: 210 },
+          { name: "Шпинат свіжий", amount: "50 г", kcal: 12 },
+          { name: "Твердий сир", amount: "30 г", kcal: 111 },
+          { name: "Хліб цільнозерновий", amount: "1 скибка (30 г)", kcal: 70 },
+          { name: "Оливкова олія", amount: "1 ч.л. (5 г)", kcal: 45 },
+          { name: "Сіль, зелень", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Шпинат промий, крупно наріж.",
+          "Яйця збий з щіпкою солі.",
+          "Розігрій сковороду з олією, обсмаж шпинат 1–2 хв до в'янення.",
+          "Залий яйцями, вогонь мінімальний, накрий кришкою 3–4 хв.",
+          "Посип натертим сиром, ще 1 хв під кришкою.",
+          "Тост підсмаж окремо. Подавай разом.",
+        ],
+      },
+      {
+        type: "Перекус", name: "Полуниця + грецький йогурт", kcal: 155, time: "2 хв",
+        ingredients: [
+          { name: "Полуниця", amount: "150 г", kcal: 48 },
+          { name: "Грецький йогурт 5%", amount: "100 г", kcal: 95 },
+          { name: "М'ята (опціонально)", amount: "кілька листків", kcal: 0 },
+        ],
+        recipe: [
+          "Полуницю промий, видали хвостики, розріж навпіл.",
+          "Поклади в миску, зверху — йогурт.",
+          "Опціонально — кілька листків м'яти.",
+        ],
+      },
+      {
+        type: "Вечеря", name: "Куряча печінка тушкована + гречка з маслом", kcal: 640, time: "25 хв",
+        ingredients: [
+          { name: "Куряча печінка", amount: "200 г", kcal: 252 },
+          { name: "Гречка суха", amount: "80 г", kcal: 272 },
+          { name: "Вершкове масло в гречку", amount: "1 ч.л. (5 г)", kcal: 37 },
+          { name: "Морква", amount: "1 шт (80 г)", kcal: 33 },
+          { name: "Оливкова олія", amount: "1 ч.л. (5 г)", kcal: 45 },
+          { name: "Часник, сіль, зелень", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Гречку промий, вари 15–18 хв (1:2 вода). Наприкінці — вершкове масло.",
+          "Печінку промий, обсуши, наріж шматками 3–4 см. Посоли.",
+          "Розігрій сковороду з олією. Обсмаж печінку 3 хв з кожного боку.",
+          "Морква — тонка соломка. Додай до печінки, туши під кришкою 7–8 хв.",
+          "Часник давлений — в останню хвилину.",
+          "Готовність: на зрізі печінка не рожева, сік прозорий.",
+          "Подавай з гречкою, зелень зверху.",
+        ],
+      },
+    ],
+  },
+  {
+    day: "Вівторок",
+    meals: [
+      {
+        type: "Сніданок", name: "Яєчня з томатом і базиліком + авокадо-тост", kcal: 510, time: "10 хв",
+        ingredients: [
+          { name: "Яйця", amount: "2 шт", kcal: 140 },
+          { name: "Томат", amount: "1 шт (100 г)", kcal: 18 },
+          { name: "Авокадо", amount: "½ шт (70 г)", kcal: 112 },
+          { name: "Хліб цільнозерновий", amount: "1 скибка (30 г)", kcal: 70 },
+          { name: "Свіжий базилік", amount: "кілька листків", kcal: 2 },
+          { name: "Оливкова олія", amount: "1 ч.л. (5 г)", kcal: 45 },
+          { name: "Сіль", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Томат наріж кружечками.",
+          "Розігрій сковороду з олією, розбий яйця. Смаж 2–3 хв.",
+          "В останню хвилину поклади томат поруч.",
+          "Хліб підсмаж. Авокадо розімни з щіпкою солі, намаж на тост.",
+          "Подавай яєчню з тостом, зверху — базилік.",
+        ],
+      },
+      {
+        type: "Перекус", name: "Черешня", kcal: 120, time: "0 хв",
+        ingredients: [
+          { name: "Черешня", amount: "150 г", kcal: 90 },
+          { name: "Айран", amount: "100 мл", kcal: 45 },
+        ],
+        recipe: ["Черешню промий. Їж з айраном — добре освіжає."],
+      },
+      {
+        type: "Вечеря", name: "Куряче філе в аерогрилі + цвітна капуста", kcal: 650, time: "30 хв",
+        ingredients: [
+          { name: "Куряче філе", amount: "200 г", kcal: 220 },
+          { name: "Цвітна капуста", amount: "250 г", kcal: 60 },
+          { name: "Картопля", amount: "150 г", kcal: 116 },
+          { name: "Оливкова олія", amount: "2 ч.л. (10 г)", kcal: 90 },
+          { name: "Часник, розмарин, сіль", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Цвітну капусту розбери на суцвіття, картоплю наріж часточками.",
+          "Замочи картоплю у холодній воді 10 хв, обсуши.",
+          "Все змасти олією, посоли, додай часник і розмарин.",
+          "Філе відбий, змасти олією, посоли.",
+          "Аерогриль 200°C — 22–25 хв. На 12-й хв переверни філе, перемішай овочі.",
+          "Капуста готова коли золотиста по краях.",
+        ],
+      },
+    ],
+  },
+  {
+    day: "Середа",
+    meals: [
+      {
+        type: "Сніданок", name: "Яйця пашот + тост + салат зі шпинатом", kcal: 490, time: "15 хв",
+        ingredients: [
+          { name: "Яйця", amount: "2 шт", kcal: 140 },
+          { name: "Хліб цільнозерновий", amount: "1 скибка (30 г)", kcal: 70 },
+          { name: "Шпинат свіжий", amount: "60 г", kcal: 14 },
+          { name: "Томат", amount: "1 шт (100 г)", kcal: 18 },
+          { name: "Оливкова олія", amount: "1 ч.л. (5 г)", kcal: 45 },
+          { name: "Лимон, оцет для пашот, сіль", amount: "за смаком", kcal: 5 },
+        ],
+        recipe: [
+          "Хліб підсмаж.",
+          "Шпинат і томат заправ оливковою олією і лимонним соком, посоли — поклади на тост.",
+          "Каструля: 5 см води + ч.л. оцту, мінімальне кипіння.",
+          "Яйце в чашку → воронка у воді → акуратно вилий. 3 хв.",
+          "Шумівкою вийми, промокни серветкою, поклади на тост зі шпинатом.",
+        ],
+      },
+      {
+        type: "Перекус", name: "Абрикоси + зернистий сир", kcal: 150, time: "1 хв",
+        ingredients: [
+          { name: "Абрикоси", amount: "3–4 шт (150 г)", kcal: 75 },
+          { name: "Зернистий сир", amount: "50 г", kcal: 75 },
+        ],
+        recipe: [
+          "Абрикоси промий, розріж навпіл, видали кісточки.",
+          "Їж із зернистим сиром — солодко-солоне поєднання.",
+        ],
+      },
+      {
+        type: "Вечеря", name: "Тушкована курка зі стручковою квасолею + булгур", kcal: 645, time: "30 хв",
+        ingredients: [
+          { name: "Куряче стегно без шкіри", amount: "200 г", kcal: 264 },
+          { name: "Стручкова квасоля", amount: "150 г", kcal: 47 },
+          { name: "Булгур сухий", amount: "80 г", kcal: 302 },
+          { name: "Томати консервовані", amount: "100 г", kcal: 25 },
+          { name: "Оливкова олія", amount: "1 ч.л. (5 г)", kcal: 45 },
+          { name: "Часник, сіль, зелень", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Булгур залий окропом 1:1.5, накрий на 15 хв.",
+          "Стегно наріж шматками, посоли. Обсмаж на олії 4–5 хв.",
+          "Додай квасолю, консервовані томати, часник.",
+          "Туши під кришкою 15 хв на малому вогні.",
+          "Булгур розпушти виделкою. Подавай разом, зелень зверху.",
+        ],
+      },
+    ],
+  },
+  {
+    day: "Четвер",
+    meals: [
+      {
+        type: "Сніданок", name: "Омлет з баклажаном і моцарелою", kcal: 505, time: "15 хв",
+        ingredients: [
+          { name: "Яйця", amount: "3 шт", kcal: 210 },
+          { name: "Баклажан", amount: "100 г", kcal: 25 },
+          { name: "Моцарела", amount: "50 г", kcal: 120 },
+          { name: "Оливкова олія", amount: "1.5 ч.л. (7 г)", kcal: 63 },
+          { name: "Часник, сіль, базилік", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Баклажан наріж кубиками, посоли, залиш 5 хв — злий рідину.",
+          "Обсмаж баклажан на олії 5–6 хв до м'якості, додай часник.",
+          "Яйця збий, залий зверху. Вогонь мінімальний, кришка — 3–4 хв.",
+          "Моцарелу наріж, поклади зверху. Ще 1 хв під кришкою.",
+          "Подавай зі свіжим базиліком.",
+        ],
+      },
+      {
+        type: "Перекус", name: "Персик + грецький йогурт", kcal: 145, time: "1 хв",
+        ingredients: [
+          { name: "Персик", amount: "1 великий (150 г)", kcal: 58 },
+          { name: "Грецький йогурт 5%", amount: "80 г", kcal: 76 },
+        ],
+        recipe: ["Персик наріж часточками. Поклади в миску, зверху — йогурт."],
+      },
+      {
+        type: "Вечеря", name: "Яловича печінка з морквою + картопля в аерогрилі", kcal: 645, time: "30 хв",
+        ingredients: [
+          { name: "Яловича печінка", amount: "180 г", kcal: 234 },
+          { name: "Морква", amount: "1 шт (80 г)", kcal: 33 },
+          { name: "Картопля", amount: "200 г", kcal: 154 },
+          { name: "Оливкова олія", amount: "2 ч.л. (10 г)", kcal: 90 },
+          { name: "Часник, сіль, зелень", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Печінку наріж смужками ~1 см, замочи у холодній воді на 15 хв — прибирає гіркоту.",
+          "Картоплю часточками, замочи 10 хв, обсуши, змасти 1 ч.л. олії + сіль.",
+          "Аерогриль 200°C — 20 хв для картоплі. На 10-й хв перемішай.",
+          "Печінку обсуши, посоли. Обсмаж на 1 ч.л. олії 2–3 хв з кожного боку — не пересмажуй, буде жорстка.",
+          "Морква — тонка соломка. Додай до печінки, туши 3–4 хв.",
+          "Подавай з картоплею, зверху — зелень.",
+        ],
+      },
+    ],
+  },
+  {
+    day: "П'ятниця",
+    meals: [
+      {
+        type: "Сніданок", name: "Яєчня з томатом + тост з авокадо", kcal: 500, time: "10 хв",
+        ingredients: [
+          { name: "Яйця", amount: "2 шт", kcal: 140 },
+          { name: "Томат", amount: "1 шт (100 г)", kcal: 18 },
+          { name: "Авокадо", amount: "½ шт (70 г)", kcal: 112 },
+          { name: "Хліб цільнозерновий", amount: "1 скибка (30 г)", kcal: 70 },
+          { name: "Оливкова олія", amount: "1 ч.л. (5 г)", kcal: 45 },
+          { name: "Лимон, сіль, зелень", amount: "за смаком", kcal: 5 },
+        ],
+        recipe: [
+          "Хліб підсмаж. Авокадо розімни з лимоном і сіллю, намаж на тост.",
+          "Яйця смаж на олії 2–3 хв.",
+          "Томат наріж кружечками, поклади поруч. Зелень зверху.",
+        ],
+      },
+      {
+        type: "Перекус", name: "Матча латте + полуниця", kcal: 160, time: "5 хв",
+        ingredients: [
+          { name: "Матча порошок", amount: "1 ч.л. (2 г)", kcal: 5 },
+          { name: "Молоко 1.5%", amount: "150 мл", kcal: 60 },
+          { name: "Полуниця", amount: "150 г", kcal: 48 },
+        ],
+        recipe: [
+          "Матча + 2 ст.л. гарячої води → збий до пасти.",
+          "Лід у склянку, молоко, зверху — матча.",
+          "Полуницю подавай поруч.",
+        ],
+      },
+      {
+        type: "Вечеря", name: "Риба в аерогрилі + стручкова квасоля зі шпинатом", kcal: 640, time: "25 хв",
+        ingredients: [
+          { name: "Риба річна (карась/короп)", amount: "250 г", kcal: 228 },
+          { name: "Стручкова квасоля", amount: "150 г", kcal: 47 },
+          { name: "Шпинат", amount: "60 г", kcal: 14 },
+          { name: "Картопля", amount: "180 г", kcal: 139 },
+          { name: "Оливкова олія", amount: "2 ч.л. (10 г)", kcal: 90 },
+          { name: "Лимон, сіль, зелень", amount: "за смаком", kcal: 5 },
+        ],
+        recipe: [
+          "Рибу промий, обсуши, надрізи по боках. Натри сіллю і лимоном, змасти 1 ч.л. олії.",
+          "Картоплю часточками, замочи 10 хв, обсуши, змасти олією + сіль.",
+          "Аерогриль 200°C — риба і картопля разом 18–20 хв. Рибу переверни на 9-й хв.",
+          "Квасолю відвари 5 хв у підсоленій воді, злий.",
+          "На сковороді 1 хв обсмаж квасолю зі шпинатом на краплі олії.",
+          "Подавай рибу з овочами і картоплею.",
+        ],
+      },
+    ],
+  },
+  {
+    day: "Субота",
+    meals: [
+      {
+        type: "Сніданок", name: "Омлет з цвітною капустою і сиром", kcal: 495, time: "15 хв",
+        ingredients: [
+          { name: "Яйця", amount: "3 шт", kcal: 210 },
+          { name: "Цвітна капуста", amount: "100 г", kcal: 24 },
+          { name: "Твердий сир", amount: "30 г", kcal: 111 },
+          { name: "Оливкова олія", amount: "1 ч.л. (5 г)", kcal: 45 },
+          { name: "Сіль, зелень", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Цвітну капусту розбери на маленькі суцвіття.",
+          "Обсмаж на олії 5–6 хв до легкого рум'янцю, посоли.",
+          "Яйця збий, залий зверху. Кришка, мінімальний вогонь — 4 хв.",
+          "Посип сиром, ще 1 хв.",
+        ],
+      },
+      {
+        type: "Перекус", name: "Нектарин + айран", kcal: 140, time: "0 хв",
+        ingredients: [
+          { name: "Нектарин", amount: "1 шт (150 г)", kcal: 72 },
+          { name: "Айран", amount: "150 мл", kcal: 68 },
+        ],
+        recipe: ["Нектарин промий, їж цілим або нарізаним. Запивай айраном."],
+      },
+      {
+        type: "Вечеря", name: "Куряча печінка з баклажаном + макарони", kcal: 655, time: "30 хв",
+        ingredients: [
+          { name: "Куряча печінка", amount: "180 г", kcal: 227 },
+          { name: "Баклажан", amount: "150 г", kcal: 38 },
+          { name: "Макарони (твердий сорт)", amount: "70 г сухих", kcal: 249 },
+          { name: "Томати консервовані", amount: "100 г", kcal: 25 },
+          { name: "Оливкова олія", amount: "1.5 ч.л. (7 г)", kcal: 63 },
+          { name: "Часник, сіль, базилік", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Макарони вари 8–10 хв у підсоленій воді.",
+          "Баклажан — кубики, посоли, залиш 5 хв, промокни рушником.",
+          "Обсмаж баклажан на олії 5 хв, додай часник.",
+          "Печінку промий, обсуши, наріж. Додай до баклажана, смаж 3 хв.",
+          "Додай томати, туши 5 хв. Додай базилік.",
+          "Злий макарони, змішай з соусом.",
+        ],
+      },
+    ],
+  },
+  {
+    day: "Неділя",
+    meals: [
+      {
+        type: "Сніданок", name: "Яйця пашот + капрезе з базиліком", kcal: 510, time: "15 хв",
+        ingredients: [
+          { name: "Яйця", amount: "2 шт", kcal: 140 },
+          { name: "Моцарела", amount: "80 г", kcal: 192 },
+          { name: "Томат", amount: "1 шт (100 г)", kcal: 18 },
+          { name: "Свіжий базилік", amount: "кілька листків", kcal: 2 },
+          { name: "Песто", amount: "1 ч.л. (10 г)", kcal: 55 },
+          { name: "Оцет для пашот, сіль", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Капрезе: томат і моцарела кружечками, чергуй. Базилік між шарами, зверху — песто.",
+          "Яйця пашот: каструля 5 см + ч.л. оцту, мінімальне кипіння.",
+          "Яйце у чашку → воронка → 3 хв. Шумівкою вийми, промокни.",
+          "Подавай яйця пашот поруч з капрезе.",
+        ],
+      },
+      {
+        type: "Перекус", name: "Черешня + зернистий сир", kcal: 155, time: "1 хв",
+        ingredients: [
+          { name: "Черешня", amount: "120 г", kcal: 72 },
+          { name: "Зернистий сир", amount: "55 г", kcal: 83 },
+        ],
+        recipe: ["Черешню промий. Їж із зернистим сиром — класичне поєднання."],
+      },
+      {
+        type: "Вечеря", name: "Куряче серце тушковане + гречка + салат", kcal: 640, time: "35 хв",
+        ingredients: [
+          { name: "Куряче серце", amount: "220 г", kcal: 286 },
+          { name: "Гречка суха", amount: "70 г", kcal: 238 },
+          { name: "Вершкове масло в гречку", amount: "1 ч.л. (5 г)", kcal: 37 },
+          { name: "Морква", amount: "1 шт (80 г)", kcal: 33 },
+          { name: "Огірок", amount: "1 шт (120 г)", kcal: 18 },
+          { name: "Оливкова олія", amount: "1.5 ч.л. (7 г)", kcal: 63 },
+          { name: "Часник, сіль, зелень", amount: "за смаком", kcal: 0 },
+        ],
+        recipe: [
+          "Серця промий, розріж навпіл, видали жир і плівки. Посоли.",
+          "Обсмаж на олії 3–4 хв, додай моркву (соломка).",
+          "Залий ½ склянки води, туши під кришкою 20 хв на малому вогні.",
+          "Гречку вари паралельно 15–18 хв. Наприкінці — вершкове масло.",
+          "Огірок наріж кружечками, полий краплею олії і лимону — простий салат.",
+          "Подавай серця з гречкою і салатом.",
+        ],
+      },
+    ],
+  },
+];
+
+const shoppingList = {
+  "🥩 Білок": [
+    "Куряче філе — 600 г/тиж",
+    "Куряче стегно без шкіри — 400 г/тиж",
+    "Куряча печінка — 400 г/тиж",
+    "Куряче серце — 250 г/тиж",
+    "Яловича печінка — 200 г/тиж",
+    "Тунець консервований (у власному соку) — 2 банки/тиж",
+    "Яйця — 18–20 шт/тиж",
+    "Моцарела — 150 г/тиж",
+    "Риба річна (карась/короп) — 300 г раз на тиждень",
+  ],
+  "🥗 Овочі та зелень": [
+    "Томати — 8–10 шт/тиж",
+    "Кабачки — 3–4 шт/тиж",
+    "Баклажани — 2–3 шт/тиж",
+    "Цвітна капуста — 1 невелика головка/тиж",
+    "Стручкова квасоля — 300 г/тиж",
+    "Шпинат свіжий — 1 пачка (200 г)/тиж",
+    "Огірки — 4–5 шт/тиж",
+    "Авокадо — 2–3 шт/тиж",
+    "Морква — 4–5 шт/тиж",
+    "Картопля — 600–700 г/тиж",
+    "Часник — 1 головка/тиж",
+    "Руккола/мікс салат — 1 пачка/тиж",
+    "Свіжий базилік — 1 пучок/тиж",
+    "Кріп, петрушка — по 1 пучку/тиж",
+    "Лимони — 3–4 шт/тиж",
+  ],
+  "🍓 Фрукти (сезон)": [
+    "Полуниця — 300–400 г/тиж",
+    "Черешня — 300 г/тиж",
+    "Абрикоси — 300 г/тиж",
+    "Персики/нектарини — 3–4 шт/тиж",
+  ],
+  "🌾 Крупи та паста": [
+    "Гречка — 500 г (на 2 тижні)",
+    "Булгур — 500 г (на 2 тижні)",
+    "Макарони твердий сорт — 500 г (на 2 тижні)",
+  ],
+  "🧀 Молочне": [
+    "Грецький йогурт 5% — 400 г/тиж",
+    "Молоко 1.5% — 500 мл/тиж",
+    "Айран — 400 мл/тиж",
+    "Зернистий сир солоний — 150 г/тиж",
+    "Твердий сир — 100 г/тиж",
+  ],
+  "🍞 Основи": [
+    "Хліб цільнозерновий/житній — 1 буханець/тиж",
+    "Оливкова олія extra virgin — 1 пляшка (на місяць)",
+    "Вершкове масло 82.5% — 100 г (на 2 тижні)",
+    "Песто — 1 баночка (на 2–3 тижні)",
+    "Томати консервовані дроблені — 2–3 банки/тиж",
+  ],
+  "☕ Напої та спеції": [
+    "Матча порошок — 1 пачка (на місяць)",
+    "Сіль, чорний перець, розмарин",
+    "Оцет столовий (для яєць пашот)",
+  ],
+};
+
+const typeColors = {
+  "Сніданок": { bg: "#FFF8ED", border: "#F5C47A", badge: "#E8943A" },
+  "Перекус":  { bg: "#FAF0FB", border: "#C99FD4", badge: "#8E44AD" },
+  "Вечеря":   { bg: "#F2F9F2", border: "#7FCA88", badge: "#2E8B57" },
+};
+
+function App() {
+  const [activeDay, setActiveDay] = useState(0);
+  const [tab, setTab] = useState("menu");
+  const [expandedMeal, setExpandedMeal] = useState(null);
+  const [expandedSection, setExpandedSection] = useState("ingredients");
+
+  const currentDay = weekMenu[activeDay];
+  const dayTotal = currentDay.meals.reduce((s, m) => s + m.kcal, 0);
+  const diff = dayTotal - CALORIES_TARGET;
+
+  const toggleMeal = (i) => {
+    if (expandedMeal === i) setExpandedMeal(null);
+    else { setExpandedMeal(i); setExpandedSection("ingredients"); }
+  };
+
+  return (
+    <div style={{fontFamily:"-apple-system,BlinkMacSystemFont,'Inter',sans-serif",background:"#F7F6F3",minHeight:"100vh",paddingBottom:48}}>
+
+      <div style={{background:"linear-gradient(135deg,#2D6A4F 0%,#52B788 100%)",padding:"24px 20px 20px",color:"white"}}>
+        <div style={{maxWidth:540,margin:"0 auto"}}>
+          <h1 style={{margin:0,fontSize:22,fontWeight:700}}>Раціон + закупки</h1>
+          <div style={{fontSize:13,opacity:0.85,marginTop:4}}>Сніданок · перекус · вечеря · 4 тижні</div>
+        </div>
+      </div>
+
+      <div style={{background:"white",borderBottom:"1px solid #E8E6E0",position:"sticky",top:0,zIndex:10}}>
+        <div style={{maxWidth:540,margin:"0 auto",display:"flex"}}>
+          {[["menu","🗓 Меню"],["shop","🛒 Закупка"],["matcha","🍵 Матча"]].map(([id,label]) => (
+            <button key={id} onClick={() => setTab(id)} style={{flex:1,padding:"14px 8px",border:"none",background:"none",cursor:"pointer",fontSize:13,fontWeight:600,color:tab===id?"#2D6A4F":"#888",borderBottom:tab===id?"2px solid #2D6A4F":"2px solid transparent"}}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div style={{maxWidth:540,margin:"0 auto",padding:"0 16px"}}>
+
+        {tab === "menu" && <>
+          <div style={{display:"flex",gap:8,overflowX:"auto",padding:"16px 0 8px"}}>
+            {weekMenu.map((d,i) => (
+              <button key={i} onClick={() => {setActiveDay(i);setExpandedMeal(null);}} style={{flexShrink:0,padding:"8px 14px",borderRadius:20,border:"none",cursor:"pointer",background:activeDay===i?"#2D6A4F":"white",color:activeDay===i?"white":"#444",fontSize:13,fontWeight:600,boxShadow:activeDay===i?"0 2px 8px rgba(45,106,79,0.3)":"0 1px 3px rgba(0,0,0,0.08)"}}>
+                {d.day.slice(0,2)}
+              </button>
+            ))}
+          </div>
+
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0 12px"}}>
+            <div style={{fontSize:18,fontWeight:700,color:"#1a1a1a"}}>{currentDay.day}</div>
+            <div style={{fontSize:13,fontWeight:600,padding:"4px 12px",borderRadius:12,background:dayTotal<=CALORIES_TARGET+50?"#E8F5E9":"#FFF3E0",color:dayTotal<=CALORIES_TARGET+50?"#2E7D32":"#E65100"}}>
+              {dayTotal} ккал {diff<=0?`(−${Math.abs(diff)})`:(`(+${diff})`)}
+            </div>
+          </div>
+
+          <div style={{display:"flex",flexDirection:"column",gap:10}}>
+            {currentDay.meals.map((meal,i) => {
+              const c = typeColors[meal.type];
+              const isOpen = expandedMeal === i;
+              return (
+                <div key={i} style={{background:c.bg,border:`1px solid ${c.border}`,borderRadius:14,overflow:"hidden"}}>
+                  <div onClick={() => toggleMeal(i)} style={{padding:"14px 16px",cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                    <div>
+                      <span style={{fontSize:10,fontWeight:700,textTransform:"uppercase",letterSpacing:1,color:c.badge,display:"block",marginBottom:3}}>{meal.type} · {meal.time}</span>
+                      <div style={{fontSize:15,fontWeight:600,color:"#1a1a1a"}}>{meal.name}</div>
+                    </div>
+                    <div style={{display:"flex",alignItems:"center",gap:10,flexShrink:0,marginLeft:12}}>
+                      <div style={{textAlign:"right"}}>
+                        <div style={{fontSize:16,fontWeight:700,color:c.badge}}>{meal.kcal}</div>
+                        <div style={{fontSize:10,color:"#888"}}>ккал</div>
+                      </div>
+                      <div style={{fontSize:16,color:c.badge,display:"inline-block",transform:isOpen?"rotate(180deg)":"rotate(0deg)",transition:"transform 0.2s"}}>▾</div>
+                    </div>
+                  </div>
+
+                  {isOpen && <div style={{borderTop:`1px solid ${c.border}`}}>
+                    <div style={{display:"flex",borderBottom:`1px solid ${c.border}`}}>
+                      {[["ingredients","Склад"],["recipe","Рецепт"]].map(([sid,slabel]) => (
+                        <button key={sid} onClick={() => setExpandedSection(sid)} style={{flex:1,padding:"10px",border:"none",cursor:"pointer",background:expandedSection===sid?"white":"transparent",color:expandedSection===sid?c.badge:"#888",fontSize:12,fontWeight:600,borderBottom:expandedSection===sid?`2px solid ${c.badge}`:"2px solid transparent"}}>
+                          {slabel}
+                        </button>
+                      ))}
+                    </div>
+
+                    {expandedSection === "ingredients" && <div style={{padding:"12px 16px 14px"}}>
+                      {meal.ingredients.map((ing,j) => (
+                        <div key={j} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"7px 0",borderBottom:j<meal.ingredients.length-1?`1px solid ${c.border}`:"none"}}>
+                          <div>
+                            <span style={{fontSize:14,color:"#333"}}>{ing.name}</span>
+                            <span style={{fontSize:12,color:"#888",marginLeft:8}}>{ing.amount}</span>
+                          </div>
+                          {ing.kcal > 0 && <span style={{fontSize:12,fontWeight:600,color:c.badge}}>{ing.kcal} ккал</span>}
+                        </div>
+                      ))}
+                    </div>}
+
+                    {expandedSection === "recipe" && <div style={{padding:"12px 16px 14px"}}>
+                      {meal.recipe.map((step,j) => (
+                        <div key={j} style={{display:"flex",gap:10,marginBottom:10}}>
+                          <div style={{flexShrink:0,width:22,height:22,borderRadius:"50%",background:c.badge,color:"white",fontSize:11,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center",marginTop:1}}>{j+1}</div>
+                          <div style={{fontSize:14,color:"#333",lineHeight:1.5}}>{step}</div>
+                        </div>
+                      ))}
+                    </div>}
+                  </div>}
+                </div>
+              );
+            })}
+          </div>
+          <div style={{marginTop:12,padding:"12px 16px",background:"white",borderRadius:12,fontSize:12,color:"#888",textAlign:"center"}}>
+            💡 Меню повторюється 4 тижні · тапай страву → Склад або Рецепт
+          </div>
+        </>}
+
+        {tab === "shop" && <div style={{paddingTop:16}}>
+          <div style={{fontSize:13,color:"#888",marginBottom:16,lineHeight:1.5}}>Тижнева закупка. Все перетинається між стравами — нічого зайвого.</div>
+          {Object.entries(shoppingList).map(([cat,items]) => (
+            <div key={cat} style={{marginBottom:16}}>
+              <div style={{fontSize:14,fontWeight:700,color:"#2D6A4F",marginBottom:8}}>{cat}</div>
+              <div style={{background:"white",borderRadius:12,overflow:"hidden",border:"1px solid #E8E6E0"}}>
+                {items.map((item,i) => (
+                  <div key={i} style={{padding:"11px 16px",fontSize:14,color:"#333",borderBottom:i<items.length-1?"1px solid #F0EEE8":"none",display:"flex",alignItems:"center",gap:10}}>
+                    <span style={{color:"#ccc",fontSize:16}}>○</span>{item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>}
+
+        {tab === "matcha" && <div style={{paddingTop:16}}>
+          <div style={{background:"linear-gradient(135deg,#E8F5E9,#F1F8E9)",borderRadius:16,padding:"20px",marginBottom:16,border:"1px solid #A5D6A7"}}>
+            <div style={{fontSize:16,fontWeight:700,color:"#2D6A4F",marginBottom:4}}>Матча латте з льодом</div>
+            <div style={{fontSize:13,color:"#555"}}>~65 ккал · щоденно ок · враховано в п'ятницю як перекус</div>
+          </div>
+          {[
+            {label:"Яке молоко",tip:"1.5% — ~55–60 ккал на 150 мл. Рослинне вівсяне — ~40–50 ккал, але читай склад — у дешевих є доданий цукор."},
+            {label:"Яка матча",tip:"Церемоніальний клас — яскравіший колір, менш гіркий. Кулінарний — дешевший, для холодного латте теж ок."},
+            {label:"Лід з молока",tip:"Заморози молоко в кубиках — матча кремовіша і не розбавляється водою. Один лоток = запас на тиждень."},
+            {label:"Без цукру",tip:"За бажанням — 1 ч.л. меду (~20 ккал). Більшість звикає до несолодкого за 5–7 днів."},
+          ].map((t,i) => (
+            <div key={i} style={{background:"white",borderRadius:12,padding:"16px",marginBottom:10,border:"1px solid #E8E6E0"}}>
+              <div style={{fontSize:13,fontWeight:700,color:"#2D6A4F",marginBottom:4}}>{t.label}</div>
+              <div style={{fontSize:14,color:"#444",lineHeight:1.5}}>{t.tip}</div>
+            </div>
+          ))}
+          <div style={{background:"#FFF8ED",border:"1px solid #F5C47A",borderRadius:12,padding:"16px",marginTop:8}}>
+            <div style={{fontSize:13,fontWeight:700,color:"#E8943A",marginBottom:8}}>Рецепт (60 сек)</div>
+            {["1 ч.л. матчі + 2 ст.л. гарячої води → збий до пасти","Склянку наповни льодом (краще з замороженого молока)","Налий 150 мл холодного молока 1.5%","Зверху — матча-паста. Пий шарами 🧊"].map((step,i) => (
+              <div key={i} style={{display:"flex",gap:10,marginBottom:8}}>
+                <div style={{flexShrink:0,width:20,height:20,borderRadius:"50%",background:"#E8943A",color:"white",fontSize:11,fontWeight:700,display:"flex",alignItems:"center",justifyContent:"center"}}>{i+1}</div>
+                <div style={{fontSize:14,color:"#444",lineHeight:1.5}}>{step}</div>
+              </div>
+            ))}
+          </div>
+        </div>}
+
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
